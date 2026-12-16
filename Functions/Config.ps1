@@ -57,7 +57,7 @@ function Get-AgenceCredential {
     [CmdletBinding()]
     [OutputType([PSCredential])]
     param(
-        [Parameter(Mandatory)][securestring]$CredentialFile
+        [Parameter(Mandatory)][string]$CredentialFile
     )
     try {
         # Reutilise les identifiants sauvegardes, sinon il les demande a l'utilisateur.
