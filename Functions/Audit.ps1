@@ -67,7 +67,7 @@ function Invoke-AgenceAudit {
         $fichier = Join-Path $Config.ReportDirectory ("Audit_Agence_{0}.csv" -f (Get-Date -Format "yyyyMMdd_HHmm"))
         $resultats | Export-Csv -Path $fichier -NoTypeInformation -Delimiter ";" -ErrorAction Stop
         Write-AgenceLog "Rapport genere : $fichier"
-        return $resultats
+        return $resultats 
     }
     catch {
         throw "Invoke-AgenceAudit a echoue : $($_.Exception.Message)"
