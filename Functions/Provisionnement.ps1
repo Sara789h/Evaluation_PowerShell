@@ -13,10 +13,11 @@ function New-AgenceUsers {
         $employes = @(Import-Csv -Path $CsvPath -ErrorAction Stop)
 
         # Verifie que les colonnes attendues sont presentes
-        $colonnes = $employes[0].PSObject.Properties.Name
-        foreach ($col in "Prenom","Nom","Departement","Titre") {
-            if ($col -notin $colonnes) { throw "Colonne manquante : $col" }
-        }
+        $colonnes = $employes[0].PSObject.Properties.Name | ForEach-Object { $_.Trim() }
+$manquantes = "Prenom","Nom","Departement","Titre" | Where-Object { $_ -notin $colonnes }
+if ($manquantes) {
+    throw "Colonnes manquantes : $($manquantes -join ', ') (trouvees : $($colonnes -join ', '))"
+}
 
         # Creation des OU , une par departement
         foreach ($dept in ($employes.Departement | Sort-Object -Unique)) {
